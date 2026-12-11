@@ -139,7 +139,7 @@ class CharactersViewModel @Inject constructor(
     }
 }
 
-data class CharactersState(
+data class  CharactersState(
     val isLoading: Boolean = false,
     val characters: List<Character> = emptyList(),
     val charactersUsingPaging: Flow<PagingData<Character>> = emptyFlow(),

@@ -46,7 +46,6 @@ fun CharactersResponse.toDomainCharecterResp(): CharactersResp{
         items = items.toDomainCharecters(),
         meta = meta.toDomainMeta(),
         links = links.toDomainLinks()
-
     )
 }
 

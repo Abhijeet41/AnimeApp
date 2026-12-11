@@ -9,6 +9,8 @@ plugins {
 }
 
 android {
+    ndkVersion = "28.2.13676358"
+
     namespace = "com.abhi41.animeapp"
     compileSdk = 36
 
@@ -32,14 +34,19 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions {
-        jvmTarget = "11"
+        jvmTarget = "17"
     }
     buildFeatures {
         compose = true
+    }
+    externalNativeBuild{
+        cmake{
+            path("CMakeLists.txt")
+        }
     }
 }
 
@@ -52,6 +59,7 @@ dependencies {
     implementation(project(":planet:domain"))
     implementation(project(":planet:data"))
     implementation(project(":planet:presentation"))
+    implementation(project(":utils"))
 
     implementation(libs.hilt.android)
     kapt (libs.hilt.compiler)

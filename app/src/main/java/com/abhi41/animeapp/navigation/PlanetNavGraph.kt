@@ -26,7 +26,7 @@ object PlanetNavGraph : BaseNavGraph{
                 modifier = modifier,
                 id = id,
                 onClick = {
-                    navHostController.navigate(AnimeNavGraph.Destination.CharacterDetails(it))
+                    navHostController.navigate(AnimeNavGraph.Destination.CharacterDetailsRoute(it))
                 },
                 onBackClick = {
                     navHostController.popBackStack()

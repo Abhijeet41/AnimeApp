@@ -21,7 +21,7 @@ object AnimeNavGraph : BaseNavGraph {
         @Serializable
         data object CharactersList : Destination
         @Serializable
-        data class CharacterDetails(val id: Int) : Destination
+        data class CharacterDetailsRoute(val id: Int) : Destination
 
     }
 
@@ -37,13 +37,13 @@ object AnimeNavGraph : BaseNavGraph {
                 CharacterListScreen(
                     modifier = modifier.fillMaxSize(),
                     onClick = {
-                        navHostController.navigate(Destination.CharacterDetails(it))
+                        navHostController.navigate(Destination.CharacterDetailsRoute(it))
                     }
                 )
             }
 
-            composable<Destination.CharacterDetails> {
-               val id = requireNotNull(it.toRoute<Destination.CharacterDetails>().id)
+            composable<Destination.CharacterDetailsRoute> {
+               val id = requireNotNull(it.toRoute<Destination.CharacterDetailsRoute>().id)
                 CharacterDetailScreen(
                     modifier = Modifier.fillMaxSize(),
                     id = id,

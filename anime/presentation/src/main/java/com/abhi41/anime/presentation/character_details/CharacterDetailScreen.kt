@@ -1,6 +1,5 @@
 package com.abhi41.anime.presentation.character_details
 
-import android.view.RoundedCorner
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -52,6 +51,7 @@ import com.abhi41.anime.presentation.R
 
 private const val ANIMATION_DURATION_ONE_SEC = 1000
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CharacterDetailScreen(
     modifier: Modifier = Modifier,
@@ -307,12 +307,11 @@ fun DetailsScreenContentPreview(modifier: Modifier = Modifier) {
                 )
             )
         ),
-        {
+        seeAllCharacter = {
             println("See All Characters")
         },
-        {
+        onBackClick = {
             println("Back Clicked")
         }
     )
 }
-
